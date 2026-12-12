@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NiaTV+</title>
+<style>
+    body {
+        margin: 0;
+        background-color: #141414;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    /* Header */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background-color: #000;
+    }
+
+    .logo {
+        font-size: 28px;
+        font-weight: bold;
+        color: #e50914;
+    }
+
+    .tabs a {
+        margin: 0 15px;
+        color: #ccc;
+        text-decoration: none;
+        font-size: 16px;
+    }
+
+    .tabs a:hover {
+        color: white;
+    }
+
+    /* Profile Avatar */
+    .profile {
+        position: relative;
+        cursor: pointer;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 5px;
+        background: url('https://i.imgur.com/4ZQZ4ZQ.png');
+        background-size: cover;
+    }
+
+    .dropdown {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 50px;
+        background: #222;
+        padding: 10px;
+        border-radius: 5px;
+        width: 180px;
+    }
+
+    .dropdown a {
+        display: block;
+        padding: 8px;
+        color: #ccc;
+        text-decoration: none;
+    }
+
+    .dropdown a:hover {
+        color: white;
+        background: #333;
+    }
+
+    .profile:hover .dropdown {
+        display: block;
+    }
+
+    /* Rows */
+    .row {
+        margin: 20px;
+    }
+
+    .row-title {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .thumbnails {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .thumb {
+        width: 180px;
+        height: 100px;
+        background-color: #333;
+        margin-right: 10px;
+        border-radius: 4px;
+        transition: transform 0.2s;
+    }
+
+    .thumb:hover {
+        transform: scale(1.1);
+    }
+
+    /* Settings Panel */
+    .settings-panel {
+        position: fixed;
+        right: -350px;
+        top: 0;
+        width: 350px;
+        height: 100%;
+        background: #111;
+        padding: 20px;
+        transition: right 0.3s;
+    }
+
+    .settings-panel.open {
+        right: 0;
+    }
+
+    .settings-panel h2 {
+        margin-top: 0;
+    }
+
+    .settings-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #e50914;
+        padding: 12px 18px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">NiaTV+
+          
+    </div>
+
+    <div class="tabs">
+        <a href="#">Home</a>
+        <a href="#">Movies</a>
+        <a href="#">Series</a>
+        <a href="#">Live</a>
+        <a href="#">My List</a>
+    </div>
+
+    <div class="profile">
+        <div class="avatar"></div>
+        <div class="dropdown">
+            <a href="#">Switch Profile</a>
+            <a href="#">Edit Avatar</a>
+            <a href="#" onclick="openSettings()">Customization</a>
+            <a href="#">Account Settings</a>
+            <a href="#">Sign Out</a>
+        </div>
+    </div>
+</div>
+
+<!-- Rows -->
+<div class="row">
+    <div class="row-title">Continue Watching</div>
+    <div class="thumbnails">
+        <div class="thumb"></div>
+        <div class="thumb"></div>
+        <div class="thumb"></div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="row-title">Trending Now</div>
+    <div class="thumbnails">
+        <div class="thumb"></div>
+        <div class="thumb"></div>
+        <div class="thumb"></div>
+    </div>
+</div>
+
+<!-- Settings Panel -->
+<div id="settingsPanel" class="settings-panel">
+    <h2>Customization Settings</h2>
+    <p>Theme: Light / Dark / Neon</p>
+    <p>Accent Color: Red / Blue / Gold</p>
+    <p>Layout Density: Compact / Standard / Spacious</p>
+    <p>Homepage Modules: Toggle sections</p>
+    <p>Playback Preferences: Autoplay, Skip Intro</p>
+</div>
+
+<div class="settings-btn" onclick="openSettings()">Settings</div>
+
+<script>
+function openSettings() {
+    document.getElementById("settingsPanel").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
